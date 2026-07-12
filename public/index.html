@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>QuickTalk — anonymous random chat</title>
+  <meta name="description" content="QuickTalk is a fast, anonymous random chat with text and video. No login, no database." />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- Landing screen -->
+  <section id="landing" class="screen landing">
+    <div class="brand">
+      <div class="logo">QT</div>
+      <h1>QuickTalk</h1>
+      <p class="tagline">Anonymous random text &amp; video chat.</p>
+    </div>
+
+    <form id="joinForm" class="card" autocomplete="off">
+      <label class="field">
+        <span>Name</span>
+        <input id="name" type="text" required maxlength="24" placeholder="Your display name" />
+      </label>
+
+      <label class="field">
+        <span>Gender</span>
+        <select id="gender" required>
+          <option value="" disabled selected>Choose…</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </label>
+
+      <label class="field mode">
+        <span>Mode</span>
+        <div class="mode-toggle">
+          <label><input type="radio" name="mode" value="text" checked /> Text only</label>
+          <label><input type="radio" name="mode" value="video" /> Text + Video</label>
+        </div>
+      </label>
+
+      <button id="startBtn" type="submit" class="primary">Start Chat</button>
+      <p class="fineprint">By starting you agree to be respectful. Chats are not stored.</p>
+    </form>
+  </section>
+
+  <!-- Chat screen -->
+  <section id="chat" class="screen chat hidden">
+    <header class="topbar">
+      <div class="brand-mini">
+        <div class="logo small">QT</div>
+        <strong>QuickTalk</strong>
+      </div>
+      <div class="status" id="status">Idle</div>
+      <div class="topbar-actions">
+        <button id="nextBtn" class="ghost">Next</button>
+        <button id="stopBtn" class="danger">Stop</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <div class="videos" id="videos">
+        <div class="video-wrap remote">
+          <video id="remoteVideo" autoplay playsinline></video>
+          <span class="tag" id="remoteTag">Stranger</span>
+        </div>
+        <div class="video-wrap local">
+          <video id="localVideo" autoplay playsinline muted></video>
+          <span class="tag">You</span>
+        </div>
+      </div>
+
+      <aside class="chatbox">
+        <div class="messages" id="messages" aria-live="polite"></div>
+        <div class="typing" id="typing"></div>
+        <form id="msgForm" class="composer">
+          <input id="msgInput" type="text" placeholder="Type a message…" maxlength="2000" autocomplete="off" />
+          <button type="submit" class="primary">Send</button>
+        </form>
+      </aside>
+    </main>
+
+    <footer class="controls" id="mediaControls">
+      <button id="micBtn" class="pill" title="Mute mic">🎤 Mic</button>
+      <button id="camBtn" class="pill" title="Turn camera off">🎥 Cam</button>
+    </footer>
+  </section>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"75124c326cb447fe934cde04713ae013","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
